@@ -1,0 +1,261 @@
+fileFormatVersion: 2
+guid: e4bfbc488ecca91468aa746f1876dfe9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5407235392389689248
+    second: "ChatGPT Image 2026\uB144 5\uC6D4 29\uC77C \uC624\uC804 09_27_03-Photoroom_0"
+  - first:
+      213: 289021285617392961
+    second: "ChatGPT Image 2026\uB144 5\uC6D4 29\uC77C \uC624\uC804 09_27_03-Photoroom_1"
+  - first:
+      213: 8207323836018132031
+    second: "ChatGPT Image 2026\uB144 5\uC6D4 29\uC77C \uC624\uC804 09_27_03-Photoroom_2"
+  - first:
+      213: 5337099794265614263
+    second: "ChatGPT Image 2026\uB144 5\uC6D4 29\uC77C \uC624\uC804 09_27_03-Photoroom_3"
+  - first:
+      213: 4698553454611016725
+    second: "ChatGPT Image 2026\uB144 5\uC6D4 29\uC77C \uC624\uC804 09_27_03-Photoroom_4"
+  - first:
+      213: -4160908202252052983
+    second: "ChatGPT Image 2026\uB144 5\uC6D4 29\uC77C \uC624\uC804 09_27_03-Photoroom_5"
+  - first:
+      213: 561904628202430129
+    second: "ChatGPT Image 2026\uB144 5\uC6D4 29\uC77C \uC624\uC804 09_27_03-Photoroom_6"
+  - first:
+      213: 8538897155050442416
+    second: "ChatGPT Image 2026\uB144 5\uC6D4 29\uC77C \uC624\uC804 09_27_03-Photoroom_7"
+  - first:
+      213: -4292939004599604937
+    second: "ChatGPT Image 2026\uB144 5\uC6D4 29\uC77C \uC624\uC804 09_27_03-Photoroom_8"
+  - first:
+      213: -3233295026335767415
+    second: "ChatGPT Image 2026\uB144 5\uC6D4 29\uC77C \uC624\uC804 09_27_03-Photoroom_9"
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Player_00_Dog_0
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 321
+        width: 388
+        height: 266
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66e7bc3130b84a64d9acc75e68af151c
+      internalID: 380610242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_00_Dog_2
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 336
+        width: 390
+        height: 285
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad2fe3e398945374f83d2be271ebb27d
+      internalID: 471863943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_00_Dog_3
+      rect:
+        serializedVersion: 2
+        x: 891
+        y: 316
+        width: 390
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e48d7722d46b07e4296ed1d376b18f5a
+      internalID: -1912650386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_00_Dog_4
+      rect:
+        serializedVersion: 2
+        x: 1314
+        y: 313
+        width: 389
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33261b18ecb28bf4c827643d75d6104f
+      internalID: 1051429026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: faec355d0abebb54db54b917e675886d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":1,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Player_00_Dog_0: 380610242
+      Player_00_Dog_1: -867282892
+      Player_00_Dog_10: -1016975675
+      Player_00_Dog_2: 471863943
+      Player_00_Dog_3: -1912650386
+      Player_00_Dog_4: 1051429026
+      Player_00_Dog_5: 33804118
+      Player_00_Dog_6: 1691137472
+      Player_00_Dog_7: -798983689
+      Player_00_Dog_8: -1851088978
+      Player_00_Dog_9: -679874635
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
