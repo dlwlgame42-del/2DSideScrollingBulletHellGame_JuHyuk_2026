@@ -3,6 +3,8 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
     [SerializeField]
+    private StageData stageData;
+    [SerializeField]
     private KeyCode fireKeyCode = KeyCode.Space;
 
     private Movement2D movement;
@@ -18,5 +20,11 @@ public class PlayerController : MonoBehaviour
         float y = Input.GetAxisRaw("Vertical");
 
         movement.MoveTo(new Vector3(x, y, 0));
+    }
+
+    private void LateUpdate()
+    {
+        transform.position = new Vector3(Mathf.Clamp(transform.position.x, stageData.LimitMin.x, stageData.LimitMax.x),
+                                        Mathf.Clamp(transform.position.y, stageData.LimitMin.y, stageData.LimitMax.y),0);
     }
 }
