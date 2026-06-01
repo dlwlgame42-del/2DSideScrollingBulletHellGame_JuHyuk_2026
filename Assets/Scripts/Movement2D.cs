@@ -3,9 +3,9 @@ using UnityEngine;
 public class Movement2D : MonoBehaviour
 {
     [SerializeField]
-    private float moveSpeed = 0;
+    public float moveSpeed = 0;
     [SerializeField]
-    private Vector3 moveDirection = Vector3.zero;
+    public Vector3 moveDirection = Vector3.zero;
 
     private void Update()
     {

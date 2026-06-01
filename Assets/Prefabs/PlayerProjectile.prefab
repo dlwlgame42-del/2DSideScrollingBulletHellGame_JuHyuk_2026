@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8064516469119062467}
   - component: {fileID: 2604322892672119518}
   - component: {fileID: 6533007207285213934}
+  - component: {fileID: 8352305824731082614}
   m_Layer: 0
   m_Name: PlayerProjectile
   m_TagString: Untagged
@@ -106,3 +107,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Movement2D
   moveSpeed: 5
   moveDirection: {x: 1, y: 0, z: 0}
+--- !u!114 &8352305824731082614
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5329380046160615051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be0e9f6e89baeca48ae19f24c866f7c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Projectile
+  rotateSpeed: 720
