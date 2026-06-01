@@ -4,14 +4,17 @@ public class PlayerController : MonoBehaviour
 {
     [SerializeField]
     private StageData stageData;
+
     [SerializeField]
     private KeyCode fireKeyCode = KeyCode.Space;
 
     private Movement2D movement;
+    private Weapon weapon;
     
     private void Awake()
     {
         movement = GetComponent<Movement2D>();
+        weapon = GetComponent<Weapon>();
     }
 
     private void Update()
@@ -20,6 +23,11 @@ public class PlayerController : MonoBehaviour
         float y = Input.GetAxisRaw("Vertical");
 
         movement.MoveTo(new Vector3(x, y, 0));
+
+        if (Input.GetKey(fireKeyCode))
+        {
+            weapon.WeaponAction();
+        }
     }
 
     private void LateUpdate()
