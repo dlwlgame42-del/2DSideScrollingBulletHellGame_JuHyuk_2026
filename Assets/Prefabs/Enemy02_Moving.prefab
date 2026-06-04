@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2410697919117208638}
   - component: {fileID: 7548795301176054910}
   m_Layer: 0
-  m_Name: Enemy02
+  m_Name: Enemy02_Moving
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
