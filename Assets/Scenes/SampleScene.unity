@@ -567,6 +567,62 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
   projectilePrefab: {fileID: 5329380046160615051, guid: 0a936bf62061f2b428072523b30d5a18, type: 3}
   attackRate: 0.1
+--- !u!1 &872982213
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 872982215}
+  - component: {fileID: 872982214}
+  m_Layer: 0
+  m_Name: EnemySpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &872982214
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 872982213}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aee0ac76070b1834fbb9ffd3ad3866f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
+  arrayEnemyPrefabs:
+  - {fileID: 1224907914876864071, guid: bbfd1c80d49a22b41b3a8d0b4e6662db, type: 3}
+  - {fileID: 232137989976947197, guid: ea68bd701adcf704183b230c518c7818, type: 3}
+  - {fileID: 4397655439600762860, guid: 17f71a8e8ebc1dd4ea555fed255e9b70, type: 3}
+  enemySpawnCount: 30
+  enemySpawnPoints:
+  - {fileID: 1288459058}
+  - {fileID: 331306725}
+  - {fileID: 955696456}
+  - {fileID: 1057622646}
+  - {fileID: 1496368033}
+  enemySpawnTime: 2
+--- !u!4 &872982215
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 872982213}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &955696454
 GameObject:
   m_ObjectHideFlags: 0
@@ -943,3 +999,4 @@ SceneRoots:
   - {fileID: 955696456}
   - {fileID: 1057622646}
   - {fileID: 1496368033}
+  - {fileID: 872982215}

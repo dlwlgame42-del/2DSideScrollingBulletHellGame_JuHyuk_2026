@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5557179158339105764}
   - component: {fileID: 6297528143079120293}
   - component: {fileID: 5648363700955250791}
+  - component: {fileID: -881089768769126399}
   m_Layer: 0
   m_Name: Enemy03_Projectile
   m_TagString: Untagged
@@ -106,3 +107,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Movement2D
   moveSpeed: 1
   moveDirection: {x: -1, y: 0, z: 0}
+--- !u!114 &-881089768769126399
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4397655439600762860}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8f632cc353208c4f91230c640f9a9df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DestroyByPosition
+  stage: {fileID: 11400000, guid: 830c53a1d6fed01479357c1662bfc6cf, type: 2}

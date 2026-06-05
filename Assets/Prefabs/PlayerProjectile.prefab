@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8064516469119062467}
   - component: {fileID: 2604322892672119518}
   - component: {fileID: 6533007207285213934}
+  - component: {fileID: 5074852595349173758}
   - component: {fileID: 8352305824731082614}
   m_Layer: 0
   m_Name: PlayerProjectile
@@ -107,6 +108,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Movement2D
   moveSpeed: 5
   moveDirection: {x: 1, y: 0, z: 0}
+--- !u!114 &5074852595349173758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5329380046160615051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8f632cc353208c4f91230c640f9a9df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DestroyByPosition
+  stage: {fileID: 11400000, guid: 830c53a1d6fed01479357c1662bfc6cf, type: 2}
 --- !u!114 &8352305824731082614
 MonoBehaviour:
   m_ObjectHideFlags: 0

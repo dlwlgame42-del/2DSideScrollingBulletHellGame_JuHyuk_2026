@@ -12,5 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1402ccbf0519f4692ac5119befbc1d, type: 3}
   m_Name: Stage01
   m_EditorClassIdentifier: Assembly-CSharp::StageData
-  limitMin: {x: -8.5, y: -4.5}
-  limitMax: {x: 8.5, y: 4.5}
+  movingMin: {x: -8.5, y: -4.5}
+  movingMax: {x: 8.5, y: 4.5}
+  limitMin: {x: -13, y: -7}
+  limitMax: {x: 13, y: 7}

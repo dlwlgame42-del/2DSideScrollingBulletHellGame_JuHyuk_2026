@@ -32,7 +32,7 @@ public class PlayerController : MonoBehaviour
 
     private void LateUpdate()
     {
-        transform.position = new Vector3(Mathf.Clamp(transform.position.x, stageData.LimitMin.x, stageData.LimitMax.x),
-                                        Mathf.Clamp(transform.position.y, stageData.LimitMin.y, stageData.LimitMax.y),0);
+        transform.position = new Vector3(Mathf.Clamp(transform.position.x, stageData.MovingMin.x, stageData.MovingMax.x),
+                                        Mathf.Clamp(transform.position.y, stageData.MovingMin.y, stageData.MovingMax.y),0);
     }
 }
