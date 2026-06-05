@@ -4,6 +4,8 @@ public class Projectile : MonoBehaviour
 {
     [SerializeField]
     private float rotateSpeed = 720f;
+    [SerializeField]
+    private float projectileDamage = 1;
 
     private Movement2D movement;
 
@@ -15,5 +17,14 @@ public class Projectile : MonoBehaviour
     private void Update()
     {
         transform.Rotate(0, 0, rotateSpeed * Time.deltaTime);
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Enemy"))
+        {
+            collision.GetComponent<EnemyHP>().TakeDamage(projectileDamage);
+            Destroy(gameObject);
+        }
     }
 }
