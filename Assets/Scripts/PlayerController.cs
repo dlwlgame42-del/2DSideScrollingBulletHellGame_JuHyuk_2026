@@ -4,6 +4,12 @@ public class PlayerController : MonoBehaviour
 {
     [SerializeField]
     private StageData stageData;
+    [SerializeField]
+    private GameObject player;
+    [SerializeField]
+    private GameObject playerHPSliderPrefab;
+    [SerializeField]
+    private Transform canvasTransform;
 
     [SerializeField]
     private KeyCode fireKeyCode = KeyCode.Space;
@@ -15,6 +21,7 @@ public class PlayerController : MonoBehaviour
     {
         movement = GetComponent<Movement2D>();
         weapon = GetComponent<Weapon>();
+        SpawnPlayerHPSlider(player);
     }
 
     private void Update()
@@ -34,5 +41,15 @@ public class PlayerController : MonoBehaviour
     {
         transform.position = new Vector3(Mathf.Clamp(transform.position.x, stageData.MovingMin.x, stageData.MovingMax.x),
                                         Mathf.Clamp(transform.position.y, stageData.MovingMin.y, stageData.MovingMax.y),0);
+    }
+
+    private void SpawnPlayerHPSlider(GameObject player)
+    {
+        GameObject slider = Instantiate(playerHPSliderPrefab);
+        slider.transform.SetParent(canvasTransform);
+        slider.transform.localScale = Vector3.one;
+
+        slider.GetComponent<HPSliderSetter>().Setup(player.transform);
+        slider.GetComponent<PlayerHPViewer>().Setup(player.GetComponent<PlayerHP>());
     }
 }
