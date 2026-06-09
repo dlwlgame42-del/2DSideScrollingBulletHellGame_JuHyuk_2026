@@ -16,7 +16,14 @@ public class PlayerController : MonoBehaviour
 
     private Movement2D movement;
     private Weapon weapon;
-    
+
+    private int score = 0;
+    public int Score
+    {
+        set => score = Mathf.Max(0, value);
+        get => score;
+    }
+
     private void Awake()
     {
         movement = GetComponent<Movement2D>();

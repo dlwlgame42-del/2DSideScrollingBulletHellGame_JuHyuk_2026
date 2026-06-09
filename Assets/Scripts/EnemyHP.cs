@@ -12,11 +12,11 @@ public class EnemyHP : MonoBehaviour
     public float MaxHP => maxHP;
     public float CurrentHP => currentHP;
 
-    private Enemy enemy;
+    private EnemyBase enemy;
     private void Awake()
     {
         currentHP = maxHP;
-        enemy = GetComponent<Enemy>();
+        enemy = GetComponent<EnemyBase>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         originColor = spriteRenderer.color;
     }

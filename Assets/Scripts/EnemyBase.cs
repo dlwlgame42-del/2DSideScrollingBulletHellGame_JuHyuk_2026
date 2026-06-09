@@ -1,11 +1,10 @@
 using UnityEngine;
 
-public class Enemy : MonoBehaviour
+public class EnemyBase : MonoBehaviour
 {
-    [SerializeField]
-    private float damage = 1;
+    protected float damage = 1;
 
-    private void OnTriggerEnter2D(Collider2D collision)
+    protected virtual void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Player"))
         {
@@ -14,7 +13,7 @@ public class Enemy : MonoBehaviour
         }
     }
 
-    public void OnDie()
+    public virtual void OnDie()
     {
         Destroy(gameObject);
     }

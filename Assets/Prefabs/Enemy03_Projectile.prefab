@@ -13,8 +13,8 @@ GameObject:
   - component: {fileID: 5648363700955250791}
   - component: {fileID: -881089768769126399}
   - component: {fileID: -63892887269518091}
-  - component: {fileID: 5071006980800519107}
   - component: {fileID: -4727744257305035830}
+  - component: {fileID: -5993663196495897154}
   m_Layer: 8
   m_Name: Enemy03_Projectile
   m_TagString: Enemy
@@ -159,19 +159,6 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5
---- !u!114 &5071006980800519107
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4397655439600762860}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 69510598bf841b0468c930b20042be9b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  damage: 1
 --- !u!114 &-4727744257305035830
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -185,3 +172,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHP
   maxHP: 4
+--- !u!114 &-5993663196495897154
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4397655439600762860}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23853d26a54bc604083fc13f82f3730f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyProjectile
