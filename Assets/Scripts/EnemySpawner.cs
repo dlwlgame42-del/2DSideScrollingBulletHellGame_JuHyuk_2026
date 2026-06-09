@@ -10,6 +10,10 @@ public class EnemySpawner : MonoBehaviour
     private Transform[] enemySpawnPoints;
     [SerializeField]
     private float enemySpawnTime = 2f;
+    [SerializeField]
+    private GameObject enemyHPSliderPrefab;
+    [SerializeField]
+    private Transform canvasTransform;
 
     private int currentEnemyCount = 0;
     private float currentSpawnTime = 0;
@@ -30,8 +34,20 @@ public class EnemySpawner : MonoBehaviour
 
             GameObject clone = Instantiate(arrayEnemyPrefabs[enemyIndex], enemySpawnPoints[spawnPointIndex].position, Quaternion.identity);
 
+            SpawnEnemyHPSlider(clone);
+
             currentEnemyCount++;
             currentSpawnTime = 0.0f;
         }
+    }
+
+    private void SpawnEnemyHPSlider(GameObject clone)
+    {
+        GameObject slider = Instantiate(enemyHPSliderPrefab);
+        slider.transform.SetParent(canvasTransform);
+        slider.transform.localScale = Vector3.one;
+
+        slider.GetComponent<HPSliderSetter>().Setup(clone.transform);
+        slider.GetComponent<EnemyHPViewer>().Setup(clone.GetComponent<EnemyHP>());
     }
 }
