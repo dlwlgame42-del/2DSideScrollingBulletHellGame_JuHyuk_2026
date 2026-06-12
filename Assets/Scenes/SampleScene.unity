@@ -1443,7 +1443,8 @@ MonoBehaviour:
   - {fileID: 1224907914876864071, guid: bbfd1c80d49a22b41b3a8d0b4e6662db, type: 3}
   - {fileID: 232137989976947197, guid: ea68bd701adcf704183b230c518c7818, type: 3}
   - {fileID: 4397655439600762860, guid: 17f71a8e8ebc1dd4ea555fed255e9b70, type: 3}
-  enemySpawnCount: 30
+  bossPrefab: {fileID: 7016177758281571210, guid: ee8d5e4dd8c264446b9b1b043e9c5b8d, type: 3}
+  enemySpawnCount: 5
   enemySpawnPoints:
   - {fileID: 1288459058}
   - {fileID: 331306725}

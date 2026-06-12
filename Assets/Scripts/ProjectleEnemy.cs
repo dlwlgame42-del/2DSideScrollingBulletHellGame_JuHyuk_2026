@@ -3,7 +3,7 @@ using UnityEngine;
 public class ProjectileEnemy : MonoBehaviour
 {
     [SerializeField]
-    private float projectileDamage = 1;
+    private float projectileDamage = 1.5f;
 
     private Movement2D movement;
 

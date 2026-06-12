@@ -185,4 +185,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyProjectile
   projectilePrefab: {fileID: 228492266657787194, guid: f72afc722180b1c42b7f4e751d7537c2, type: 3}
-  attackRate: 1
+  attackRate: 1.5

@@ -5,6 +5,8 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField]
     private GameObject[] arrayEnemyPrefabs;
     [SerializeField]
+    private GameObject bossPrefab;
+    [SerializeField]
     private int enemySpawnCount = 30;
     [SerializeField]
     private Transform[] enemySpawnPoints;
@@ -20,12 +22,24 @@ public class EnemySpawner : MonoBehaviour
 
     private void Update()
     {
-        if ( currentEnemyCount+1 >  enemySpawnCount)
+        currentSpawnTime += Time.deltaTime;
+
+        if (currentEnemyCount + 1 == enemySpawnCount)
+        {
+            if (currentSpawnTime < 3f)
+            {
+                return;
+            }
+            GameObject boss = Instantiate(bossPrefab, enemySpawnPoints[2].position, Quaternion.identity);
+            currentEnemyCount++;
+            return;
+        }
+
+        if (currentEnemyCount + 1 > enemySpawnCount)
         {
             return;
         }
 
-        currentSpawnTime += Time.deltaTime;
 
         if (currentSpawnTime >= enemySpawnTime)
         {
@@ -50,4 +64,5 @@ public class EnemySpawner : MonoBehaviour
         slider.GetComponent<HPSliderSetter>().Setup(clone.transform);
         slider.GetComponent<EnemyHPViewer>().Setup(clone.GetComponent<EnemyHP>());
     }
+
 }
