@@ -23,7 +23,8 @@ public class EnemyProjectile : EnemyBase
     {
         if(Time.time - lastAttackTime >= attackRate)
         {
-            Instantiate(projectilePrefab, transform.position, Quaternion.identity);
+            GameObject clone = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
+            clone.GetComponent<Movement2D>().MoveTo(Vector3.left);
             lastAttackTime = Time.time;
         }
 

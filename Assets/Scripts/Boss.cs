@@ -1,0 +1,93 @@
+using System.Collections;
+using UnityEngine;
+
+public enum BossState { None = -1, MoveToSpawnPoint=0, }
+public enum BossPhase { Phase01, }
+
+public class Boss : EnemyBase
+{
+    [SerializeField]
+    private float BossSpawnPoint=5;
+    private BossState bossState = BossState.None;
+    private BossPhase bossPhase;
+    
+    private Movement2D movement;
+    private BossWeapon bossWeapon;
+
+    private int phaseCount = System.Enum.GetValues(typeof(BossPhase)).Length;
+
+    private void Awake()
+    {
+        movement = GetComponent<Movement2D>();
+        bossWeapon = GetComponent<BossWeapon>();
+    }
+
+    private void OnEnable()
+    {
+        ChangeState(BossState.MoveToSpawnPoint);
+    }
+
+    public void ChangeState(BossState newState)
+    {
+        if(bossState != BossState.None)
+        {
+            StopCoroutine(bossState.ToString());
+        }
+        bossState = newState;
+        StartCoroutine(bossState.ToString());
+    }
+
+    public void ChangePhase(BossPhase phase)
+    {
+        StopCoroutine(bossPhase.ToString());
+        bossPhase = phase;
+        StartCoroutine(bossPhase.ToString());
+    }
+
+    private void ChangeRandomPhase()
+    {
+        int random = Random.Range(0, phaseCount);
+
+        ChangePhase((BossPhase)random);
+    }
+
+    private IEnumerator MoveToSpawnPoint()
+    {
+        movement.MoveTo(Vector3.left);
+
+        while (true)
+        {
+            if (transform.position.x <= BossSpawnPoint)
+            {
+                movement.MoveTo(Vector3.zero);
+                ChangeRandomPhase();
+                yield break;
+            }
+            yield return null;
+        }
+    }
+
+    private IEnumerator Phase01()
+    {
+        bossWeapon.StartAttack(AttackType.Attack01);
+        movement.MoveTo(Vector3.up);
+
+
+        while (bossWeapon.isAttacking)
+        {
+            if (transform.position.y >= 5)
+            {
+                movement.MoveTo(Vector3.down);
+            }
+            else if (transform.position.y <= -5)
+            {
+                movement.MoveTo(Vector3.up);
+            }
+            yield return null;
+        }
+
+        bossWeapon.StopAttack(AttackType.Attack01);
+
+        ChangeRandomPhase();
+    }
+}

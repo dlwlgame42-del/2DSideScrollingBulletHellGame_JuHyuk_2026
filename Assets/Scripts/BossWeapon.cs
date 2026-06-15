@@ -1,0 +1,52 @@
+using System;
+using System.Collections;
+using UnityEngine;
+
+public enum AttackType { Attack01 = 0,}
+
+public class BossWeapon : MonoBehaviour
+{
+    [SerializeField]
+    private GameObject projectileprefab;
+    [SerializeField]
+    private float damage = 1;
+    public bool isAttacking { get; private set; }
+
+    public void StartAttack(AttackType attackType)
+    {
+        StartCoroutine(attackType.ToString());
+    }
+
+    public void StopAttack(AttackType attackType)
+    {
+        StopCoroutine(attackType.ToString());
+    }
+
+    private IEnumerator Attack01()
+    {
+        float attackRate = 0.8f;
+        int count = 30;
+
+        float angle = 45;
+        float x = Mathf.Cos(angle * Mathf.Deg2Rad);
+        float y = Mathf.Sin(angle * Mathf.Deg2Rad);
+
+        isAttacking = true;
+        for (int i = 0; i < count; i++)
+        {
+            SpawnProjectile(transform.position, new Vector3(-x, y, 0));
+            SpawnProjectile(transform.position, Vector3.left);
+            SpawnProjectile(transform.position, new Vector3(-x, -y, 0));
+
+            yield return new WaitForSeconds(attackRate);
+        }
+        isAttacking = false;
+    }
+
+    private void SpawnProjectile(Vector3 position, Vector3 direction)
+    {
+        GameObject clone = Instantiate(projectileprefab, position, Quaternion.identity);
+        clone.GetComponent<Movement2D>().MoveTo(direction);
+        clone.GetComponent<ProjectileEnemy>().Setup(damage);
+    }
+}
