@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 
 public enum BossState { None = -1, MoveToSpawnPoint=0, EndPhase, }
-public enum BossPhase { Phase01, }
+public enum BossPhase { Phase01, Phase02, }
 
 public class Boss : EnemyBase
 {
@@ -105,4 +105,16 @@ public class Boss : EnemyBase
         ChangeState(BossState.EndPhase);
     }
 
+    private IEnumerator Phase02()
+    {
+        bossWeapon.StartAttack(AttackType.Attack02);
+        movement.MoveTo(Vector3.zero);
+
+        while (bossWeapon.isAttacking)
+        {
+            yield return null;
+        }
+        bossWeapon.StopAttack(AttackType.Attack02);
+        ChangeState(BossState.EndPhase);
+    }
 }

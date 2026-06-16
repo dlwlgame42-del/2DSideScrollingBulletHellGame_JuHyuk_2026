@@ -1,8 +1,9 @@
 using System;
 using System.Collections;
+using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 
-public enum AttackType { Attack01 = 0,}
+public enum AttackType { Attack01 = 0, Attack02, }
 
 public class BossWeapon : MonoBehaviour
 {
@@ -27,7 +28,7 @@ public class BossWeapon : MonoBehaviour
         float attackRate = 0.8f;
         int count = 30;
 
-        float angle = 45;
+        float angle = 30;
         float x = Mathf.Cos(angle * Mathf.Deg2Rad);
         float y = Mathf.Sin(angle * Mathf.Deg2Rad);
 
@@ -42,6 +43,33 @@ public class BossWeapon : MonoBehaviour
         }
         isAttacking = false;
     }
+
+    private IEnumerator Attack02()
+    {
+        float attackRate = 0.8f;
+        float angle = 30;
+        float weightAngle = 10;
+        int projectileCount = Mathf.FloorToInt(360 / angle);
+        int count = 30;
+
+
+        isAttacking = true;
+        for (int i = 0; i < count; i++)
+        {
+            for(int j = 0; j < projectileCount; j++)
+            {
+                float radAngle = (weightAngle * i + angle * j) * Mathf.Deg2Rad;
+                float x = Mathf.Cos(radAngle);
+                float y = Mathf.Sin(radAngle);
+                SpawnProjectile(transform.position, new Vector3(x, y, 0));
+            }
+
+            yield return new WaitForSeconds(attackRate);
+        }
+
+        isAttacking = false;
+    }
+
 
     private void SpawnProjectile(Vector3 position, Vector3 direction)
     {
