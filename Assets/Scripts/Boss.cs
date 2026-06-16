@@ -69,16 +69,27 @@ public class Boss : EnemyBase
 
     private IEnumerator EndPhase()
     {
+        float waitTime = 0f;
         while (Vector3.Distance(transform.position, BossSpawnPoint) > 0.1f)
         {
             Vector3 distance = (BossSpawnPoint - transform.position).normalized;
 
             movement.MoveTo(distance);
 
+            waitTime += Time.deltaTime;
+
             yield return null;
         }
 
         movement.MoveTo(Vector3.zero);
+
+        while (waitTime < 3f)
+        {
+            waitTime += Time.deltaTime;
+
+            yield return null;
+        }
+
         ChangeRandomPhase();
     }
 
@@ -86,7 +97,6 @@ public class Boss : EnemyBase
     {
         bossWeapon.StartAttack(AttackType.Attack01);
         movement.MoveTo(Vector3.up);
-
 
         while (bossWeapon.isAttacking)
         {
@@ -114,6 +124,7 @@ public class Boss : EnemyBase
         {
             yield return null;
         }
+
         bossWeapon.StopAttack(AttackType.Attack02);
         ChangeState(BossState.EndPhase);
     }
