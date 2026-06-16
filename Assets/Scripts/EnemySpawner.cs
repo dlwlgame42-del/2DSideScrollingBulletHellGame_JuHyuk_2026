@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
@@ -6,6 +7,8 @@ public class EnemySpawner : MonoBehaviour
     private GameObject[] arrayEnemyPrefabs;
     [SerializeField]
     private GameObject bossPrefab;
+    [SerializeField]
+    private GameObject bossHPPrefab;
     [SerializeField]
     private int enemySpawnCount = 30;
     [SerializeField]
@@ -31,6 +34,8 @@ public class EnemySpawner : MonoBehaviour
                 return;
             }
             GameObject boss = Instantiate(bossPrefab, enemySpawnPoints[2].position, Quaternion.identity);
+
+            SpawnBossHPSlider(boss);
             currentEnemyCount++;
             return;
         }
@@ -63,6 +68,14 @@ public class EnemySpawner : MonoBehaviour
 
         slider.GetComponent<HPSliderSetter>().Setup(clone.transform);
         slider.GetComponent<EnemyHPViewer>().Setup(clone.GetComponent<EnemyHP>());
+    }
+
+    private void SpawnBossHPSlider(GameObject boss)
+    {
+        GameObject slider = Instantiate(bossHPPrefab, canvasTransform, false);
+
+        slider.GetComponent<EnemyHPViewer>().Setup(boss.GetComponent<EnemyHP>());
+
     }
 
 }
