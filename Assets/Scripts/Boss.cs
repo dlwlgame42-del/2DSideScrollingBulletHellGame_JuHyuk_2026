@@ -1,13 +1,13 @@
 using System.Collections;
 using UnityEngine;
 
-public enum BossState { None = -1, MoveToSpawnPoint=0, }
+public enum BossState { None = -1, MoveToSpawnPoint=0, EndPhase, }
 public enum BossPhase { Phase01, }
 
 public class Boss : EnemyBase
 {
     [SerializeField]
-    private float BossSpawnPoint=5;
+    private Vector3 BossSpawnPoint = new Vector3(5,0,0);
     private BossState bossState = BossState.None;
     private BossPhase bossPhase;
     
@@ -57,7 +57,7 @@ public class Boss : EnemyBase
 
         while (true)
         {
-            if (transform.position.x <= BossSpawnPoint)
+            if (transform.position.x <= BossSpawnPoint.x)
             {
                 movement.MoveTo(Vector3.zero);
                 ChangeRandomPhase();
@@ -65,6 +65,21 @@ public class Boss : EnemyBase
             }
             yield return null;
         }
+    }
+
+    private IEnumerator EndPhase()
+    {
+        while (Vector3.Distance(transform.position, BossSpawnPoint) > 0.1f)
+        {
+            Vector3 distance = (BossSpawnPoint - transform.position).normalized;
+
+            movement.MoveTo(distance);
+
+            yield return null;
+        }
+
+        movement.MoveTo(Vector3.zero);
+        ChangeRandomPhase();
     }
 
     private IEnumerator Phase01()
@@ -87,7 +102,7 @@ public class Boss : EnemyBase
         }
 
         bossWeapon.StopAttack(AttackType.Attack01);
-
-        ChangeRandomPhase();
+        ChangeState(BossState.EndPhase);
     }
+
 }
