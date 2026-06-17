@@ -1,0 +1,22 @@
+using UnityEngine;
+
+public class ItemBase : MonoBehaviour
+{
+    protected Movement2D movement;
+
+    protected virtual void Awake()
+    {
+        movement = GetComponent<Movement2D>();
+        movement.MoveTo(Vector3.left);
+        movement.moveSpeed = 0.5f;
+    }
+
+
+    protected virtual void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Player"))
+        {
+            Destroy(gameObject);
+        }
+    }
+}
