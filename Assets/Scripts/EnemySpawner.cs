@@ -1,14 +1,15 @@
 using Unity.VisualScripting;
 using UnityEngine;
 
+[System.Serializable]
+public class EnemySpawnData
+{
+    public GameObject prefab;
+    public int weight;
+}
+
 public class EnemySpawner : MonoBehaviour
 {
-    [System.Serializable]
-    public class EnemySpawnData
-    {
-        public GameObject prefab;
-        public int weight;
-    }
 
     [SerializeField]
     private EnemySpawnData[] enemySpawnDatas;
