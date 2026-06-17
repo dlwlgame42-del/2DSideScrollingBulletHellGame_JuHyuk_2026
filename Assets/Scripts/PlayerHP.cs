@@ -13,6 +13,9 @@ public class PlayerHP : MonoBehaviour
     public float MaxHP => maxHP;
     public float CurrentHP => currentHP;
 
+    private bool isInvincible = false;
+    private Coroutine starCoroutine;
+
     private void Awake()
     {
         currentHP = maxHP;
@@ -22,6 +25,12 @@ public class PlayerHP : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
+        Debug.Log($"TakeDamage 호출, isInvincible = {isInvincible}");
+        if (isInvincible)
+        {
+            return;
+        }
+
         currentHP = currentHP - damage > 0 ? currentHP - damage : 0;
 
         StopCoroutine(nameof(HitAnimation));
@@ -37,6 +46,45 @@ public class PlayerHP : MonoBehaviour
     {
         currentHP = Mathf.Min(currentHP + 3, maxHP);
     }
+
+    public void GetStar()
+    {
+        if (starCoroutine != null)
+        {
+            StopCoroutine(starCoroutine);
+        }
+        starCoroutine = StartCoroutine(StarRoutine());
+    }
+
+    private IEnumerator StarRoutine()
+    {
+        isInvincible = true;
+        float itemtimer = 0f;
+        float blinktimer = 0f;
+        while(itemtimer < 5f)
+        {
+            itemtimer += Time.deltaTime;
+            blinktimer += Time.deltaTime;
+
+            if (blinktimer >= 0.1f)
+            {
+                Color color = spriteRenderer.color;
+                color.a = color.a < 0.5f ? 1f : 0.3f;
+                spriteRenderer.color = color;
+
+                blinktimer = 0f;
+            }
+            yield return null;
+        }
+
+        Color endcolor = spriteRenderer.color;
+        endcolor.a = 1f;
+        spriteRenderer.color = endcolor;
+
+        isInvincible = false;
+        starCoroutine = null;
+    }
+    
 
     private IEnumerator HitAnimation()
     {
