@@ -33,6 +33,11 @@ public class PlayerHP : MonoBehaviour
         }
     }
 
+    public void GetHeart()
+    {
+        currentHP = Mathf.Min(currentHP + 3, maxHP);
+    }
+
     private IEnumerator HitAnimation()
     {
         spriteRenderer.color = Color.red;

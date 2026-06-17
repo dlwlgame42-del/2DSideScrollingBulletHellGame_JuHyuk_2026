@@ -1,16 +1,9 @@
 using UnityEngine;
 
-public class ItemHeart : MonoBehaviour
+public class ItemHeart : ItemBase
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    protected override void ItemEffect(Collider2D collision)
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        collision.GetComponent<PlayerHP>().GetHeart();
     }
 }

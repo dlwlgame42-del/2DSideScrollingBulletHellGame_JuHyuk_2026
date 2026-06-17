@@ -16,7 +16,13 @@ public class ItemBase : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
+            ItemEffect(collision);
             Destroy(gameObject);
         }
+    }
+
+    protected virtual void ItemEffect(Collider2D collision)
+    {
+
     }
 }
