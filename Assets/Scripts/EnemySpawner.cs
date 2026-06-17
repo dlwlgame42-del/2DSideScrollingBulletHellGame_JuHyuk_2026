@@ -29,7 +29,7 @@ public class EnemySpawner : MonoBehaviour
 
         if (currentEnemyCount + 1 == enemySpawnCount)
         {
-            if (currentSpawnTime < 3f)
+            if (currentSpawnTime < 5f)
             {
                 return;
             }

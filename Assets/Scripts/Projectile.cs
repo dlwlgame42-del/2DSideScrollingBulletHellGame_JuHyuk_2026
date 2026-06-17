@@ -3,7 +3,7 @@ using UnityEngine;
 public class Projectile : MonoBehaviour
 {
     [SerializeField]
-    private float rotateSpeed = 720f;
+    private float rotateSpeed = 1080f;
     [SerializeField]
     private float projectileDamage = 1;
 
