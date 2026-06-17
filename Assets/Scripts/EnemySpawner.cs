@@ -3,8 +3,15 @@ using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
 {
+    [System.Serializable]
+    public class EnemySpawnData
+    {
+        public GameObject prefab;
+        public int weight;
+    }
+
     [SerializeField]
-    private GameObject[] arrayEnemyPrefabs;
+    private EnemySpawnData[] enemySpawnDatas;
     [SerializeField]
     private GameObject bossPrefab;
     [SerializeField]
@@ -48,16 +55,38 @@ public class EnemySpawner : MonoBehaviour
 
         if (currentSpawnTime >= enemySpawnTime)
         {
-            int enemyIndex = Random.Range(0, arrayEnemyPrefabs.Length);
             int spawnPointIndex = Random.Range(0, enemySpawnPoints.Length);
 
-            GameObject clone = Instantiate(arrayEnemyPrefabs[enemyIndex], enemySpawnPoints[spawnPointIndex].position, Quaternion.identity);
+            GameObject clone = Instantiate(RandomEnemy(), enemySpawnPoints[spawnPointIndex].position, Quaternion.identity);
 
             SpawnEnemyHPSlider(clone);
 
             currentEnemyCount++;
             currentSpawnTime = 0.0f;
         }
+    }
+
+    private GameObject RandomEnemy()
+    {
+        int totalWeight = 0;
+        foreach(var enemydata in enemySpawnDatas) 
+        {
+            totalWeight += enemydata.weight;
+        }
+
+        int randomWeight = Random.Range(0, totalWeight);
+        int current = 0;
+
+        foreach(var enemydata in enemySpawnDatas)
+        {
+            current += enemydata.weight;
+            if(current > randomWeight)
+            {
+                return enemydata.prefab;
+            }
+        }
+        Debug.LogError("Enemy Spawn Error");
+        return null;
     }
 
     private void SpawnEnemyHPSlider(GameObject clone)
