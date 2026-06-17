@@ -1,3 +1,4 @@
+using Unity.IO.LowLevel.Unsafe;
 using UnityEngine;
 [System.Serializable]
 public class ItemData
@@ -10,7 +11,10 @@ public class EnemyBase : MonoBehaviour
 {
 
     [SerializeField]
+    protected float itemWeight = 5;
+    [SerializeField]
     protected ItemData[] itemDatas;
+
 
     protected float damage = 1;
 
@@ -25,6 +29,33 @@ public class EnemyBase : MonoBehaviour
 
     public virtual void OnDie()
     {
+        int rand = Random.Range(0, 100);
+        if (rand < itemWeight)
+        {
+            Instantiate(RandomItem(), transform.position, Quaternion.identity);
+        }
         Destroy(gameObject);
+    }
+
+    private GameObject RandomItem()
+    {
+        int totalWeight = 0;
+        foreach (var item in itemDatas)
+        {
+            totalWeight += item.weight;
+        }
+        int randItem = Random.Range(0, totalWeight);
+        int current = 0;
+
+        foreach (var item in itemDatas) 
+        {
+            current += item.weight;
+            if(current > randItem)
+            {
+                return item.prefab;
+            } 
+        }
+        Debug.LogError("Item Spawn Error");
+        return null;
     }
 }

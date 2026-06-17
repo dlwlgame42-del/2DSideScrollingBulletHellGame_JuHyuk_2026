@@ -109,7 +109,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 792979b23c99528429812a7ba2b695e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHP
-  maxHP: 50
+  maxHP: 500
 --- !u!114 &2233635614205521112
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -186,6 +186,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0602ee09541811747800455877b1918f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossSpawn
+  itemWeight: 0
+  itemDatas: []
   BossSpawnPoint: {x: 5, y: 0, z: 0}
 --- !u!114 &4627913241303923249
 MonoBehaviour:
