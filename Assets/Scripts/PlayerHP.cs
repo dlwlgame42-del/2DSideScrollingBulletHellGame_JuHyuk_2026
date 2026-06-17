@@ -13,6 +13,8 @@ public class PlayerHP : MonoBehaviour
     public float MaxHP => maxHP;
     public float CurrentHP => currentHP;
 
+    private Weapon weapon;
+
     private bool isInvincible = false;
     private Coroutine starCoroutine;
 
@@ -21,11 +23,11 @@ public class PlayerHP : MonoBehaviour
         currentHP = maxHP;
         spriteRenderer = GetComponent<SpriteRenderer>();
         originColor = spriteRenderer.color;
+        weapon = GetComponent<Weapon>();
     }
 
     public void TakeDamage(float damage)
     {
-        Debug.Log($"TakeDamage 호출, isInvincible = {isInvincible}");
         if (isInvincible)
         {
             return;
@@ -45,6 +47,11 @@ public class PlayerHP : MonoBehaviour
     public void GetHeart()
     {
         currentHP = Mathf.Min(currentHP + 3, maxHP);
+    }
+
+    public void GetPowerUp()
+    {
+        weapon.PowerUp();
     }
 
     public void GetStar()
