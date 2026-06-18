@@ -9,26 +9,34 @@ public class ItemData
 
 public class EnemyBase : MonoBehaviour
 {
-
+    [SerializeField]
+    protected int scorePoint = 100;
     [SerializeField]
     protected float itemWeight = 5;
     [SerializeField]
     protected ItemData[] itemDatas;
 
+    protected PlayerController playerController;
 
     protected float damage = 1;
+
+    public void SetUp(PlayerController playerController)
+    {
+        this.playerController = playerController;
+    }
 
     protected virtual void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Player"))
         {
             collision.GetComponent<PlayerHP>().TakeDamage(damage);
-            Destroy(gameObject);
+            OnDie();
         }
     }
 
     public virtual void OnDie()
     {
+        playerController.Score += scorePoint;
         int rand = Random.Range(0, 100);
         if (rand < itemWeight)
         {

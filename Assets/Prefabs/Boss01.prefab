@@ -186,6 +186,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0602ee09541811747800455877b1918f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossSpawn
+  scorePoint: 5000
   itemWeight: 0
   itemDatas: []
   BossSpawnPoint: {x: 5, y: 0, z: 0}

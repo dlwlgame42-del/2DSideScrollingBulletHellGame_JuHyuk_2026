@@ -28,6 +28,9 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField]
     private Transform canvasTransform;
 
+    [SerializeField]
+    private PlayerController playerController;
+
     private int currentEnemyCount = 0;
     private float currentSpawnTime = 0;
 
@@ -42,6 +45,7 @@ public class EnemySpawner : MonoBehaviour
                 return;
             }
             GameObject boss = Instantiate(bossPrefab, enemySpawnPoints[2].position, Quaternion.identity);
+            boss.GetComponent<EnemyBase>().SetUp(playerController);
 
             SpawnBossHPSlider(boss);
             currentEnemyCount++;
@@ -59,6 +63,7 @@ public class EnemySpawner : MonoBehaviour
             int spawnPointIndex = Random.Range(0, enemySpawnPoints.Length);
 
             GameObject clone = Instantiate(RandomEnemy(), enemySpawnPoints[spawnPointIndex].position, Quaternion.identity);
+            clone.GetComponent<EnemyBase>().SetUp(playerController);
 
             SpawnEnemyHPSlider(clone);
 
