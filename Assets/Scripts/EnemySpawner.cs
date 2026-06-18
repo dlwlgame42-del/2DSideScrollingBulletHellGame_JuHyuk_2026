@@ -1,3 +1,4 @@
+using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -27,6 +28,8 @@ public class EnemySpawner : MonoBehaviour
     private GameObject enemyHPSliderPrefab;
     [SerializeField]
     private Transform canvasTransform;
+    [SerializeField]
+    private GameObject warningText;
 
     [SerializeField]
     private PlayerController playerController;
@@ -40,14 +43,11 @@ public class EnemySpawner : MonoBehaviour
 
         if (currentEnemyCount + 1 == enemySpawnCount)
         {
-            if (currentSpawnTime < 5f)
+            if (currentSpawnTime < 7f)
             {
                 return;
             }
-            GameObject boss = Instantiate(bossPrefab, enemySpawnPoints[2].position, Quaternion.identity);
-            boss.GetComponent<EnemyBase>().SetUp(playerController);
-
-            SpawnBossHPSlider(boss);
+            StartCoroutine(SpawnBoss());
             currentEnemyCount++;
             return;
         }
@@ -70,6 +70,20 @@ public class EnemySpawner : MonoBehaviour
             currentEnemyCount++;
             currentSpawnTime = 0.0f;
         }
+    }
+
+    private IEnumerator SpawnBoss()
+    {
+        warningText.SetActive(true);
+
+        GameObject boss = Instantiate(bossPrefab, enemySpawnPoints[2].position, Quaternion.identity);
+        boss.GetComponent<EnemyBase>().SetUp(playerController);
+
+        SpawnBossHPSlider(boss);
+
+        yield return new WaitForSeconds(3f);
+
+        warningText.SetActive(false);
     }
 
     private GameObject RandomEnemy()

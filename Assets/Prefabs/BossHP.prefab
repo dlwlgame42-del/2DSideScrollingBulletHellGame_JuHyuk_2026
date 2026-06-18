@@ -197,6 +197,7 @@ GameObject:
   - component: {fileID: 8877184717968935888}
   - component: {fileID: 5471519810745237772}
   - component: {fileID: 8226826449963522184}
+  - component: {fileID: 7955445987966761257}
   m_Layer: 5
   m_Name: BossHP
   m_TagString: Untagged
@@ -288,3 +289,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 52552a3c0bca12341bd1f4925385ebd5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHPViewer
+--- !u!222 &7955445987966761257
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5797398508268332162}
+  m_CullTransparentMesh: 1
