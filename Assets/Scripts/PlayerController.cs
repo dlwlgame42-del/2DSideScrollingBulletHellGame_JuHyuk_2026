@@ -67,14 +67,24 @@ public class PlayerController : MonoBehaviour
         ispause = isPause;
         isfade = isPause;
         fadeScreen.SetActive(isPause);
+        Fade(isfade);
         pause.SetActive(isPause);
     }
     public void Clear()
     {
         isfade = true;
         fadeScreen.SetActive(true);
+        Fade(true);
         clear.SetActive(true);
 
+    }
+    public void Fade(bool value)
+    {
+        GameObject[] hpSliders = GameObject.FindGameObjectsWithTag("HPSlider");
+        foreach(GameObject slider in hpSliders)
+        {
+            slider.SetActive(!value);
+        }
     }
 
 
