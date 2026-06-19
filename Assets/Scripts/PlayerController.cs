@@ -20,6 +20,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField]
     private GameObject pause;
     private bool ispause = false;
+    [SerializeField]
+    private GameObject clear;
+    private bool isClear = false;
 
     private Movement2D movement;
     private Weapon weapon;
@@ -40,7 +43,7 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        if(!isfade)
+        if (!isfade)
         {
             float x = Input.GetAxisRaw("Horizontal");
             float y = Input.GetAxisRaw("Vertical");
@@ -66,10 +69,12 @@ public class PlayerController : MonoBehaviour
         fadeScreen.SetActive(isPause);
         pause.SetActive(isPause);
     }
-    public void Fade(bool isFade)
+    public void Clear()
     {
-        isfade = isFade;
-        fadeScreen.SetActive(isFade);
+        isfade = true;
+        fadeScreen.SetActive(true);
+        clear.SetActive(true);
+
     }
 
 

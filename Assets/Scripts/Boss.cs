@@ -64,6 +64,8 @@ public class Boss : EnemyBase
             PlayerPrefs.Save();
         }
 
+        GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>().Clear();
+
         base.OnDie();
 
     }
