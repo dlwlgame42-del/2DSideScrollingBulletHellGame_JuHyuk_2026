@@ -1928,10 +1928,11 @@ MonoBehaviour:
   playerHPSliderPrefab: {fileID: 2889392266049646036, guid: 7407404eeeec5be44adff4a75c6a2dec, type: 3}
   canvasTransform: {fileID: 236975627}
   fireKeyCode: 32
-  scoreboard: {fileID: 0}
+  scoreboard: {fileID: 2080110728}
   fadeScreen: {fileID: 1631320330}
   pause: {fileID: 176646013}
   clear: {fileID: 1848401930}
+  gameover: {fileID: 915545974}
 --- !u!114 &752499708
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2323,7 +2324,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &915545975
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4139,7 +4140,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1631320331
 RectTransform:
   m_ObjectHideFlags: 0

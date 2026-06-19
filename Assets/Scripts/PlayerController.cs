@@ -26,6 +26,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField]
     private GameObject clear;
     private bool isClear = false;
+    [SerializeField]
+    private GameObject gameover;
 
     private Movement2D movement;
     private Weapon weapon;
@@ -69,20 +71,26 @@ public class PlayerController : MonoBehaviour
     {
         ispause = isPause;
         isfade = isPause;
-        fadeScreen.SetActive(isPause);
         Fade(isfade);
         pause.SetActive(isPause);
     }
     public void Clear()
     {
         isfade = true;
-        fadeScreen.SetActive(true);
         Fade(true);
         clear.SetActive(true);
 
     }
+    public void GameOver()
+    {
+        isfade = true;
+        Fade(true);
+        gameover.SetActive(true);
+        Destroy(player);
+    }
     public void Fade(bool value)
     {
+        fadeScreen.SetActive(value);
         scoreboard.SetActive(value);
         GameObject[] hpSliders = GameObject.FindGameObjectsWithTag("HPSlider");
         foreach(GameObject slider in hpSliders)

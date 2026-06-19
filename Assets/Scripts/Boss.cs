@@ -51,7 +51,13 @@ public class Boss : EnemyBase
 
         ChangePhase((BossPhase)random);
     }
-
+    protected override void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Player"))
+        {
+            collision.GetComponent<PlayerController>().GameOver();
+        }
+    }
     public override void OnDie()
     {
         string sceneName = SceneManager.GetActiveScene().name;

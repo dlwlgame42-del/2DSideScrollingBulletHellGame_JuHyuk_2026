@@ -7,6 +7,7 @@ public class PlayerHP : MonoBehaviour
     private float maxHP = 10;
     private float currentHP;
 
+    private PlayerController playerController;
     private SpriteRenderer spriteRenderer;
     private Color originColor;
 
@@ -20,6 +21,7 @@ public class PlayerHP : MonoBehaviour
 
     private void Awake()
     {
+        playerController = GetComponent<PlayerController>();
         currentHP = maxHP;
         spriteRenderer = GetComponent<SpriteRenderer>();
         originColor = spriteRenderer.color;
@@ -40,7 +42,7 @@ public class PlayerHP : MonoBehaviour
 
         if(currentHP <= 0)
         {
-            Debug.Log("end");
+            playerController.GameOver();
         }
     }
 
