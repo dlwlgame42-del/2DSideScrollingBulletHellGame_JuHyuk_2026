@@ -54,14 +54,24 @@ public class PlayerController : MonoBehaviour
 
             if (Input.GetKeyDown(KeyCode.Escape))
             {
-                isfade = true;
-                ispause = true;
-                fadeScreen.SetActive(true);
-                pause.SetActive(true);
+                Pause(true);
             }
 
         }
     }
+    public void Pause(bool isPause)
+    {
+        ispause = isPause;
+        isfade = isPause;
+        fadeScreen.SetActive(isPause);
+        pause.SetActive(isPause);
+    }
+    public void Fade(bool isFade)
+    {
+        isfade = isFade;
+        fadeScreen.SetActive(isFade);
+    }
+
 
     private void LateUpdate()
     {
