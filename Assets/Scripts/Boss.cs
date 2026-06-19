@@ -57,11 +57,11 @@ public class Boss : EnemyBase
         string sceneName = SceneManager.GetActiveScene().name;
         int stageNum = int.Parse(sceneName.Replace("Stage", ""));
         int clearStage = PlayerPrefs.GetInt("ClearStage", 0);
-
         if (stageNum > clearStage)
         {
             PlayerPrefs.SetInt("ClearStage", stageNum);
             PlayerPrefs.Save();
+            Debug.Log("저장된 ClearStage = " + PlayerPrefs.GetInt("ClearStage"));
         }
 
         GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>().Clear();

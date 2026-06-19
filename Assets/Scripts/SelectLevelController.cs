@@ -12,6 +12,7 @@ public class SelectLevelController : MonoBehaviour
     private void Start()
     {
         int clearStage = PlayerPrefs.GetInt("ClearStage", 1);
+
         Vector2 start = new Vector2(-400, 150);
         Vector2 current = Vector2.zero;
 
@@ -21,7 +22,7 @@ public class SelectLevelController : MonoBehaviour
             GameObject clone = Instantiate(stageButtonPrefab, parent);
             clone.GetComponent<RectTransform>().anchoredPosition = current;
 
-            bool islock = i+1 > clearStage;
+            bool islock = i+1 > clearStage+1;
 
             clone.GetComponent<StageButton>().Setup(i+1, islock);
         }
