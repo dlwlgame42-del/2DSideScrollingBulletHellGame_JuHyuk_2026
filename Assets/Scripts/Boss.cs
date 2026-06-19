@@ -12,14 +12,13 @@ public class Boss : EnemyBase
     private BossState bossState = BossState.None;
     private BossPhase bossPhase;
     
-    private Movement2D movement;
     private BossWeapon bossWeapon;
 
     private int phaseCount = System.Enum.GetValues(typeof(BossPhase)).Length;
 
-    private void Awake()
+    protected override void Awake()
     {
-        movement = GetComponent<Movement2D>();
+        base.Awake();
         bossWeapon = GetComponent<BossWeapon>();
     }
 

@@ -184,6 +184,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f5697d67c933504498a99930e945267, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyNormal
+  scorePoint: 100
   itemWeight: 10
   itemDatas:
   - prefab: {fileID: 3184051679579839076, guid: 8c4c8fa88c159344ca0b24a77d0d4b32, type: 3}
@@ -192,3 +193,4 @@ MonoBehaviour:
     weight: 10
   - prefab: {fileID: 7554427533741463688, guid: 608074aceb6ce7e43bb35dde0fc2a020, type: 3}
     weight: 30
+  dieClip: {fileID: 8300000, guid: 3a42008b022c38e468162f0ea559eac7, type: 3}

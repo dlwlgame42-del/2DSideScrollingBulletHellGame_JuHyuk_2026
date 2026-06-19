@@ -16,9 +16,18 @@ public class EnemyBase : MonoBehaviour
     [SerializeField]
     protected ItemData[] itemDatas;
 
+    [SerializeField]
+    protected AudioClip dieClip;
+
     protected PlayerController playerController;
+    protected Movement2D movement;
 
     protected float damage = 1;
+
+    protected virtual void Awake()
+    {
+        movement = GetComponent<Movement2D>();
+    }
 
     public void SetUp(PlayerController playerController)
     {
@@ -42,6 +51,8 @@ public class EnemyBase : MonoBehaviour
         {
             Instantiate(RandomItem(), transform.position, Quaternion.identity);
         }
+
+        AudioSource.PlayClipAtPoint(dieClip, Vector3.zero);
         Destroy(gameObject);
     }
 

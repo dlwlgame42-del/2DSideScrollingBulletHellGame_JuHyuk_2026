@@ -19,15 +19,15 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField]
     private GameObject fadeScreen;
-    private bool isfade = false;
     [SerializeField]
     private GameObject pause;
-    private bool ispause = false;
     [SerializeField]
     private GameObject clear;
-    private bool isClear = false;
     [SerializeField]
     private GameObject gameover;
+
+    [SerializeField]
+    private GameObject hpSliderRoot;
 
     private Movement2D movement;
     private Weapon weapon;
@@ -48,42 +48,37 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        if (!isfade)
+
+        float x = Input.GetAxisRaw("Horizontal");
+        float y = Input.GetAxisRaw("Vertical");
+
+        movement.MoveTo(new Vector3(x, y, 0));
+
+        if (Input.GetKey(fireKeyCode))
         {
-            float x = Input.GetAxisRaw("Horizontal");
-            float y = Input.GetAxisRaw("Vertical");
-
-            movement.MoveTo(new Vector3(x, y, 0));
-
-            if (Input.GetKey(fireKeyCode))
-            {
-                weapon.WeaponAction();
-            }
-
-            if (Input.GetKeyDown(KeyCode.Escape))
-            {
-                Pause(true);
-            }
-
+            weapon.WeaponAction();
         }
+
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            Pause(true);
+        }
+
+        
     }
-    public void Pause(bool isPause)
+    public void Pause(bool value)
     {
-        ispause = isPause;
-        isfade = isPause;
-        Fade(isfade);
-        pause.SetActive(isPause);
+        Fade(value);
+        pause.SetActive(value);
     }
     public void Clear()
     {
-        isfade = true;
         Fade(true);
         clear.SetActive(true);
 
     }
     public void GameOver()
     {
-        isfade = true;
         Fade(true);
         gameover.SetActive(true);
         Destroy(player);
@@ -91,12 +86,11 @@ public class PlayerController : MonoBehaviour
     public void Fade(bool value)
     {
         fadeScreen.SetActive(value);
-        scoreboard.SetActive(value);
-        GameObject[] hpSliders = GameObject.FindGameObjectsWithTag("HPSlider");
-        foreach(GameObject slider in hpSliders)
-        {
-            slider.SetActive(!value);
-        }
+        Time.timeScale = value ? 0f : 1f;
+
+        scoreboard.SetActive(!value);
+        hpSliderRoot.SetActive(!value);
+        
     }
 
 

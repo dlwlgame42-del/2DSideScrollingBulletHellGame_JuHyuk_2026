@@ -7,16 +7,22 @@ public class Weapon : MonoBehaviour
     [SerializeField]
     private float attackRate = 0.1f;
 
+    private AudioSource audioSource;
     private float lastAttackTime = 0;
     private int attackLevel = 1;
     private int maxLevel = 3;
 
+    private void Awake()
+    {
+        audioSource = GetComponent<AudioSource>();
+    }
 
     public void WeaponAction()
     {
         if(Time.time - lastAttackTime > attackRate)
         {
             AttackLevel();
+            audioSource.Play();
             lastAttackTime = Time.time;
         }
     }

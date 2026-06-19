@@ -4,6 +4,9 @@ public class ItemBase : MonoBehaviour
 {
     protected Movement2D movement;
 
+    [SerializeField]
+    protected AudioClip audioClip;
+
     protected virtual void Awake()
     {
         movement = GetComponent<Movement2D>();
@@ -17,6 +20,7 @@ public class ItemBase : MonoBehaviour
         if (collision.CompareTag("Player"))
         {
             ItemEffect(collision);
+            AudioSource.PlayClipAtPoint(audioClip, Vector3.zero);
             Destroy(gameObject);
         }
     }

@@ -8,14 +8,13 @@ public class EnemyProjectile : EnemyBase
     private float attackRate = 1.5f;
     private float lastAttackTime = 0f;
 
-    private Movement2D movement;
     private Vector3 direction = Vector3.zero;
     private float firsty = 0f;
     private bool isup=true;
 
-    private void Awake()
+    protected override void Awake()
     {
-        movement = GetComponent<Movement2D>();
+        base.Awake();
         firsty = transform.position.y;
     }
 

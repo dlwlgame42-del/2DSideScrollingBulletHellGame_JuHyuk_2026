@@ -193,5 +193,6 @@ MonoBehaviour:
     weight: 40
   - prefab: {fileID: 7554427533741463688, guid: 608074aceb6ce7e43bb35dde0fc2a020, type: 3}
     weight: 30
+  dieClip: {fileID: 8300000, guid: 3a42008b022c38e468162f0ea559eac7, type: 3}
   projectilePrefab: {fileID: 228492266657787194, guid: f72afc722180b1c42b7f4e751d7537c2, type: 3}
   attackRate: 1.5
