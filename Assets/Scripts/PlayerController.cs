@@ -14,6 +14,13 @@ public class PlayerController : MonoBehaviour
     [SerializeField]
     private KeyCode fireKeyCode = KeyCode.Space;
 
+    [SerializeField]
+    private GameObject fadeScreen;
+    private bool isfade = false;
+    [SerializeField]
+    private GameObject pause;
+    private bool ispause = false;
+
     private Movement2D movement;
     private Weapon weapon;
 
@@ -33,14 +40,26 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        float x = Input.GetAxisRaw("Horizontal");
-        float y = Input.GetAxisRaw("Vertical");
-
-        movement.MoveTo(new Vector3(x, y, 0));
-
-        if (Input.GetKey(fireKeyCode))
+        if(!isfade)
         {
-            weapon.WeaponAction();
+            float x = Input.GetAxisRaw("Horizontal");
+            float y = Input.GetAxisRaw("Vertical");
+
+            movement.MoveTo(new Vector3(x, y, 0));
+
+            if (Input.GetKey(fireKeyCode))
+            {
+                weapon.WeaponAction();
+            }
+
+            if (Input.GetKeyDown(KeyCode.Escape))
+            {
+                isfade = true;
+                ispause = true;
+                fadeScreen.SetActive(true);
+                pause.SetActive(true);
+            }
+
         }
     }
 

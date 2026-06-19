@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public enum BossState { None = -1, MoveToSpawnPoint=0, EndPhase, }
 public enum BossPhase { Phase01, Phase02, }
@@ -51,6 +52,21 @@ public class Boss : EnemyBase
         ChangePhase((BossPhase)random);
     }
 
+    public override void OnDie()
+    {
+        string sceneName = SceneManager.GetActiveScene().name;
+        int stageNum = int.Parse(sceneName.Replace("Stage", ""));
+        int clearStage = PlayerPrefs.GetInt("ClearStage", 0);
+
+        if (stageNum > clearStage)
+        {
+            PlayerPrefs.SetInt("ClearStage", stageNum);
+            PlayerPrefs.Save();
+        }
+
+        base.OnDie();
+
+    }
     private IEnumerator MoveToSpawnPoint()
     {
         movement.MoveTo(Vector3.left);
