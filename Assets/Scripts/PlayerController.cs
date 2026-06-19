@@ -15,6 +15,9 @@ public class PlayerController : MonoBehaviour
     private KeyCode fireKeyCode = KeyCode.Space;
 
     [SerializeField]
+    private GameObject scoreboard;
+
+    [SerializeField]
     private GameObject fadeScreen;
     private bool isfade = false;
     [SerializeField]
@@ -80,6 +83,7 @@ public class PlayerController : MonoBehaviour
     }
     public void Fade(bool value)
     {
+        scoreboard.SetActive(value);
         GameObject[] hpSliders = GameObject.FindGameObjectsWithTag("HPSlider");
         foreach(GameObject slider in hpSliders)
         {
