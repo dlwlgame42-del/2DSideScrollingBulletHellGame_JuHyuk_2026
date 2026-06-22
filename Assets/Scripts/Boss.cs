@@ -63,11 +63,6 @@ public class Boss : EnemyBase
     {
         if (isDead) return;
         isDead = true;
-        StartCoroutine(BossDieRoutine());
-    }
-
-    private IEnumerator BossDieRoutine()
-    {
         string sceneName = SceneManager.GetActiveScene().name;
         int stageNum = int.Parse(sceneName.Replace("Stage", ""));
         int clearStage = PlayerPrefs.GetInt("ClearStage", 0);
@@ -76,12 +71,11 @@ public class Boss : EnemyBase
             PlayerPrefs.SetInt("ClearStage", stageNum);
             PlayerPrefs.Save();
         }
-        yield return new WaitForSeconds(3f);
 
         GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>().Clear();
-
         base.OnDie();
     }
+
     private IEnumerator MoveToSpawnPoint()
     {
         movement.MoveTo(Vector3.left);

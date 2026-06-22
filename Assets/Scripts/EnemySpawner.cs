@@ -41,7 +41,7 @@ public class EnemySpawner : MonoBehaviour
     {
         currentSpawnTime += Time.deltaTime;
 
-        if (currentEnemyCount + 1 == enemySpawnCount)
+        if (currentEnemyCount == enemySpawnCount)
         {
             if (currentSpawnTime < 7f)
             {
@@ -52,7 +52,7 @@ public class EnemySpawner : MonoBehaviour
             return;
         }
 
-        if (currentEnemyCount >= enemySpawnCount)
+        if (currentEnemyCount > enemySpawnCount)
         {
             return;
         }

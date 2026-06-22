@@ -36,19 +36,28 @@ public class Weapon : MonoBehaviour
     {
         GameObject clone = null;
         Vector3 position = Vector3.zero;
+        Vector3 direction = Vector3.right;
 
         switch(attackLevel) 
         {
             case 1:
-                position = transform.position;
-                clone = Instantiate(projectilePrefab, position, Quaternion.identity);
+                clone = PlayerProjectilePool.Instance.GetProjectile();
+                clone.transform.position = transform.position;
+                clone.transform.rotation = Quaternion.identity;
+                clone.GetComponent<Movement2D>().MoveTo(direction);
                 break;
             case 2:
                 position = transform.position + Vector3.up*0.2f;
-                clone = Instantiate(projectilePrefab, position, Quaternion.identity);
+                clone = PlayerProjectilePool.Instance.GetProjectile();
+                clone.transform.position = position;
+                clone.transform.rotation = Quaternion.identity;
+                clone.GetComponent<Movement2D>().MoveTo(direction);
 
                 position = transform.position + Vector3.down * 0.2f;
-                clone = Instantiate(projectilePrefab, position, Quaternion.identity);
+                clone = PlayerProjectilePool.Instance.GetProjectile();
+                clone.transform.position = position;
+                clone.transform.rotation = Quaternion.identity;
+                clone.GetComponent<Movement2D>().MoveTo(direction);
                 break;
             case 3:
                 float angle = 20;
@@ -56,14 +65,21 @@ public class Weapon : MonoBehaviour
                 float y = Mathf.Sin(angle * Mathf.Deg2Rad);
 
                 position = transform.position + Vector3.up * 0.2f;
-                clone = Instantiate(projectilePrefab, position, Quaternion.identity);
+                clone = PlayerProjectilePool.Instance.GetProjectile();
+                clone.transform.position = position;
+                clone.transform.rotation = Quaternion.identity;
                 clone.GetComponent<Movement2D>().MoveTo(new Vector3(x, y, 0));
 
                 position = transform.position;
-                clone = Instantiate(projectilePrefab, position, Quaternion.identity);
+                clone = PlayerProjectilePool.Instance.GetProjectile();
+                clone.transform.position = position;
+                clone.transform.rotation = Quaternion.identity;
+                clone.GetComponent<Movement2D>().MoveTo(direction);
 
                 position = transform.position + Vector3.down * 0.2f;
-                clone = Instantiate(projectilePrefab, position, Quaternion.identity);
+                clone = PlayerProjectilePool.Instance.GetProjectile();
+                clone.transform.position = position;
+                clone.transform.rotation = Quaternion.identity;
                 clone.GetComponent<Movement2D>().MoveTo(new Vector3(x, -y, 0));
                 break;
         }

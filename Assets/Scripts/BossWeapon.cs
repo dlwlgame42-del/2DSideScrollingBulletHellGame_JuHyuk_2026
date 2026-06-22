@@ -73,7 +73,9 @@ public class BossWeapon : MonoBehaviour
 
     private void SpawnProjectile(Vector3 position, Vector3 direction)
     {
-        GameObject clone = Instantiate(projectileprefab, position, Quaternion.identity);
+        GameObject clone = EnemyProjectilePool.Instance.GetProjectile();
+        clone.transform.position = position;
+        clone.transform.rotation = Quaternion.identity;
         clone.GetComponent<Movement2D>().MoveTo(direction);
         clone.GetComponent<ProjectileEnemy>().Setup(damage);
     }

@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 // Player 움직임을 제어
 public class PlayerController : MonoBehaviour
@@ -73,12 +74,23 @@ public class PlayerController : MonoBehaviour
     }
     public void Clear()
     {
+        StartCoroutine(ClearRoutine(1.5f));
+    }
+    private IEnumerator ClearRoutine(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+
         Fade(true);
         clear.SetActive(true);
-
     }
     public void GameOver()
     {
+        StartCoroutine(GameOverRoutine(1.5f));
+    }
+    private IEnumerator GameOverRoutine(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+
         Fade(true);
         gameover.SetActive(true);
         Destroy(player);

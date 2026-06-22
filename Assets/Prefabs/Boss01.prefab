@@ -109,7 +109,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 792979b23c99528429812a7ba2b695e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHP
-  maxHP: 5000
+  maxHP: 10
 --- !u!114 &2233635614205521112
 MonoBehaviour:
   m_ObjectHideFlags: 0
