@@ -16,3 +16,33 @@ MonoBehaviour:
   movingMax: {x: 8.4, y: 4.5}
   limitMin: {x: -13, y: -7}
   limitMax: {x: 13, y: 7}
+  EnemySpawnDatas:
+  - prefab: {fileID: 1224907914876864071, guid: bbfd1c80d49a22b41b3a8d0b4e6662db, type: 3}
+    weight: 60
+    itemData:
+    - prefab: {fileID: 3184051679579839076, guid: 8c4c8fa88c159344ca0b24a77d0d4b32, type: 3}
+      weight: 60
+    - prefab: {fileID: 3184051679579839076, guid: 8c4c8fa88c159344ca0b24a77d0d4b32, type: 3}
+      weight: 20
+    - prefab: {fileID: 3814541247621772285, guid: 03a5225495b199f40acc21799c7430db, type: 3}
+      weight: 20
+  - prefab: {fileID: 232137989976947197, guid: ea68bd701adcf704183b230c518c7818, type: 3}
+    weight: 20
+    itemData:
+    - prefab: {fileID: 3184051679579839076, guid: 8c4c8fa88c159344ca0b24a77d0d4b32, type: 3}
+      weight: 20
+    - prefab: {fileID: 3814541247621772285, guid: 03a5225495b199f40acc21799c7430db, type: 3}
+      weight: 60
+    - prefab: {fileID: 7554427533741463688, guid: 608074aceb6ce7e43bb35dde0fc2a020, type: 3}
+      weight: 20
+  - prefab: {fileID: 4397655439600762860, guid: 17f71a8e8ebc1dd4ea555fed255e9b70, type: 3}
+    weight: 20
+    itemData:
+    - prefab: {fileID: 3184051679579839076, guid: 8c4c8fa88c159344ca0b24a77d0d4b32, type: 3}
+      weight: 20
+    - prefab: {fileID: 3184051679579839076, guid: 8c4c8fa88c159344ca0b24a77d0d4b32, type: 3}
+      weight: 20
+    - prefab: {fileID: 7554427533741463688, guid: 608074aceb6ce7e43bb35dde0fc2a020, type: 3}
+      weight: 60
+  EnemyCount: 30
+  EnemySpawnTime: 2

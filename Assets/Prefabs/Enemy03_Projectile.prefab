@@ -184,15 +184,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23853d26a54bc604083fc13f82f3730f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyProjectile
+  stageData: {fileID: 11400000, guid: 830c53a1d6fed01479357c1662bfc6cf, type: 2}
   scorePoint: 200
   itemWeight: 30
-  itemDatas:
-  - prefab: {fileID: 3184051679579839076, guid: 8c4c8fa88c159344ca0b24a77d0d4b32, type: 3}
-    weight: 30
-  - prefab: {fileID: 3814541247621772285, guid: 03a5225495b199f40acc21799c7430db, type: 3}
-    weight: 40
-  - prefab: {fileID: 7554427533741463688, guid: 608074aceb6ce7e43bb35dde0fc2a020, type: 3}
-    weight: 30
+  enemyNUM: 2
   explosionPrefab: {fileID: 6739270199834019936, guid: 573f7ab9c0bc3984fbe78e871e9d551b, type: 3}
   projectilePrefab: {fileID: 228492266657787194, guid: f72afc722180b1c42b7f4e751d7537c2, type: 3}
   attackRate: 1.5

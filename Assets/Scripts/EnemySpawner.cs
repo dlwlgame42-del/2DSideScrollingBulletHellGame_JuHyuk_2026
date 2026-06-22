@@ -7,23 +7,26 @@ public class EnemySpawnData
 {
     public GameObject prefab;
     public int weight;
+    public ItemData[] itemData;
 }
 
 public class EnemySpawner : MonoBehaviour
 {
-
     [SerializeField]
+    public StageData stageData;
+
     private EnemySpawnData[] enemySpawnDatas;
     [SerializeField]
     private GameObject bossPrefab;
     [SerializeField]
     private GameObject bossHPPrefab;
-    [SerializeField]
-    private int enemySpawnCount = 30;
+
     [SerializeField]
     private Transform[] enemySpawnPoints;
-    [SerializeField]
-    private float enemySpawnTime = 2f;
+
+    private int enemySpawnCount;
+    private float enemySpawnTime;
+
     [SerializeField]
     private GameObject enemyHPSliderPrefab;
     [SerializeField]
@@ -36,6 +39,13 @@ public class EnemySpawner : MonoBehaviour
 
     private int currentEnemyCount = 0;
     private float currentSpawnTime = 0;
+
+    private void Awake()
+    {
+        enemySpawnDatas = stageData.EnemySpawnDatas;
+        enemySpawnCount = stageData.EnemyCount;
+        enemySpawnTime = stageData.EnemySpawnTime;
+    }
 
     private void Update()
     {
