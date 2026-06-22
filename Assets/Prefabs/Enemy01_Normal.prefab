@@ -193,4 +193,4 @@ MonoBehaviour:
     weight: 10
   - prefab: {fileID: 7554427533741463688, guid: 608074aceb6ce7e43bb35dde0fc2a020, type: 3}
     weight: 30
-  dieClip: {fileID: 8300000, guid: 3a42008b022c38e468162f0ea559eac7, type: 3}
+  explosionPrefab: {fileID: 6739270199834019936, guid: 573f7ab9c0bc3984fbe78e871e9d551b, type: 3}

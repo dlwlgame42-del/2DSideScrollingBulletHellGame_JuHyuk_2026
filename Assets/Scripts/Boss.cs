@@ -14,6 +14,8 @@ public class Boss : EnemyBase
     
     private BossWeapon bossWeapon;
 
+    private bool isDead = false;
+
     private int phaseCount = System.Enum.GetValues(typeof(BossPhase)).Length;
 
     protected override void Awake()
@@ -59,6 +61,13 @@ public class Boss : EnemyBase
     }
     public override void OnDie()
     {
+        if (isDead) return;
+        isDead = true;
+        StartCoroutine(BossDieRoutine());
+    }
+
+    private IEnumerator BossDieRoutine()
+    {
         string sceneName = SceneManager.GetActiveScene().name;
         int stageNum = int.Parse(sceneName.Replace("Stage", ""));
         int clearStage = PlayerPrefs.GetInt("ClearStage", 0);
@@ -66,13 +75,12 @@ public class Boss : EnemyBase
         {
             PlayerPrefs.SetInt("ClearStage", stageNum);
             PlayerPrefs.Save();
-            Debug.Log("저장된 ClearStage = " + PlayerPrefs.GetInt("ClearStage"));
         }
+        yield return new WaitForSeconds(3f);
 
         GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>().Clear();
 
         base.OnDie();
-
     }
     private IEnumerator MoveToSpawnPoint()
     {

@@ -17,7 +17,7 @@ public class EnemyBase : MonoBehaviour
     protected ItemData[] itemDatas;
 
     [SerializeField]
-    protected AudioClip dieClip;
+    protected GameObject explosionPrefab;
 
     protected PlayerController playerController;
     protected Movement2D movement;
@@ -52,7 +52,7 @@ public class EnemyBase : MonoBehaviour
             Instantiate(RandomItem(), transform.position, Quaternion.identity);
         }
 
-        AudioSource.PlayClipAtPoint(dieClip, Vector3.zero);
+        Instantiate(explosionPrefab, transform.position, Quaternion.identity);
         Destroy(gameObject);
     }
 

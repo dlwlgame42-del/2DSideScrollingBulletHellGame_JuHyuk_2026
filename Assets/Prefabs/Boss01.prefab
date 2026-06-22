@@ -109,7 +109,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 792979b23c99528429812a7ba2b695e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHP
-  maxHP: 30
+  maxHP: 5000
 --- !u!114 &2233635614205521112
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -189,6 +189,7 @@ MonoBehaviour:
   scorePoint: 5000
   itemWeight: 0
   itemDatas: []
+  explosionPrefab: {fileID: 6739270199834019936, guid: 5f40cea9cc324f843b57a32d9f1dfe95, type: 3}
   BossSpawnPoint: {x: 5, y: 0, z: 0}
 --- !u!114 &4627913241303923249
 MonoBehaviour:

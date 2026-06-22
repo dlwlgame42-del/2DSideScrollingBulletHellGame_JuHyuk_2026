@@ -52,7 +52,7 @@ public class EnemySpawner : MonoBehaviour
             return;
         }
 
-        if (currentEnemyCount > enemySpawnCount)
+        if (currentEnemyCount >= enemySpawnCount)
         {
             return;
         }
