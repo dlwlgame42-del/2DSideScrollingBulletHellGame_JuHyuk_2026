@@ -12,13 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1402ccbf0519f4692ac5119befbc1d, type: 3}
   m_Name: Stage01
   m_EditorClassIdentifier: Assembly-CSharp::StageData
-  movingMin: {x: -8.4, y: -4.5}
-  movingMax: {x: 8.4, y: 4.5}
-  limitMin: {x: -13, y: -7}
-  limitMax: {x: 13, y: 7}
+  BossPrefab: {fileID: 7016177758281571210, guid: ee8d5e4dd8c264446b9b1b043e9c5b8d, type: 3}
+  EnemyCount: 3
+  EnemySpawnTime: 2
   EnemySpawnDatas:
   - prefab: {fileID: 1224907914876864071, guid: bbfd1c80d49a22b41b3a8d0b4e6662db, type: 3}
-    score: 100
     itemDropWeight: 10
     weight: 60
     itemData:
@@ -29,7 +27,6 @@ MonoBehaviour:
     - prefab: {fileID: 3814541247621772285, guid: 03a5225495b199f40acc21799c7430db, type: 3}
       weight: 20
   - prefab: {fileID: 232137989976947197, guid: ea68bd701adcf704183b230c518c7818, type: 3}
-    score: 150
     itemDropWeight: 20
     weight: 20
     itemData:
@@ -40,7 +37,6 @@ MonoBehaviour:
     - prefab: {fileID: 7554427533741463688, guid: 608074aceb6ce7e43bb35dde0fc2a020, type: 3}
       weight: 20
   - prefab: {fileID: 4397655439600762860, guid: 17f71a8e8ebc1dd4ea555fed255e9b70, type: 3}
-    score: 200
     itemDropWeight: 30
     weight: 20
     itemData:
@@ -50,5 +46,7 @@ MonoBehaviour:
       weight: 20
     - prefab: {fileID: 7554427533741463688, guid: 608074aceb6ce7e43bb35dde0fc2a020, type: 3}
       weight: 60
-  EnemyCount: 30
-  EnemySpawnTime: 2
+  movingMin: {x: -8.4, y: -4.5}
+  movingMax: {x: 8.4, y: 4.5}
+  limitMin: {x: -13, y: -7}
+  limitMax: {x: 13, y: 7}

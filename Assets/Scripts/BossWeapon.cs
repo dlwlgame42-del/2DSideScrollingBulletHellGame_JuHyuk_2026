@@ -3,7 +3,7 @@ using System.Collections;
 using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 
-public enum AttackType { Attack01 = 0, Attack02, }
+public enum AttackType { Attack01 = 0, Attack02, Attack03}
 
 public class BossWeapon : MonoBehaviour
 {
@@ -12,6 +12,7 @@ public class BossWeapon : MonoBehaviour
     [SerializeField]
     private float damage = 1;
     public bool isAttacking { get; private set; }
+    public float attackRate;
 
     public void StartAttack(AttackType attackType)
     {
@@ -25,7 +26,6 @@ public class BossWeapon : MonoBehaviour
 
     private IEnumerator Attack01()
     {
-        float attackRate = 0.8f;
         int count = 30;
 
         float angle = 30;
@@ -46,7 +46,6 @@ public class BossWeapon : MonoBehaviour
 
     private IEnumerator Attack02()
     {
-        float attackRate = 0.8f;
         float angle = 30;
         float weightAngle = 10;
         int projectileCount = Mathf.FloorToInt(360 / angle);
@@ -63,6 +62,41 @@ public class BossWeapon : MonoBehaviour
                 float y = Mathf.Sin(radAngle);
                 SpawnProjectile(transform.position, new Vector3(x, y, 0));
             }
+
+            yield return new WaitForSeconds(attackRate);
+        }
+
+        isAttacking = false;
+    }
+
+    private IEnumerator Attack03()
+    {
+        float angle = 30;
+        float attackAngle = 180;
+        float weightAngle = 10;
+        int count = 50;
+        bool isup = true;
+
+
+        isAttacking = true;
+        for (int i = 0; i < count; i++)
+        {
+            if (isup)
+            {
+                attackAngle += weightAngle;
+
+                if (attackAngle >= 180 + angle) isup = false;
+            }
+            else
+            {
+                attackAngle -= weightAngle;
+
+                if (attackAngle <= 180 - angle) isup = true;
+            }
+
+            float x = Mathf.Cos(attackAngle * Mathf.Deg2Rad);
+            float y = Mathf.Sin(attackAngle * Mathf.Deg2Rad);
+            SpawnProjectile(transform.position, new Vector3(x, y, 0));
 
             yield return new WaitForSeconds(attackRate);
         }

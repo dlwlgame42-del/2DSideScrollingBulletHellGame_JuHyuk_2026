@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public enum BossState { None = -1, MoveToSpawnPoint=0, EndPhase, }
-public enum BossPhase { Phase01, Phase02, }
+public enum BossPhase { Phase01, Phase02, Phase03}
 
 public class Boss : EnemyBase
 {
@@ -11,7 +11,9 @@ public class Boss : EnemyBase
     private Vector3 BossSpawnPoint = new Vector3(5,0,0);
     private BossState bossState = BossState.None;
     private BossPhase bossPhase;
-    
+
+    [SerializeField]
+    private float attackRate = 0.8f;
     private BossWeapon bossWeapon;
 
     private bool isDead = false;
@@ -22,6 +24,7 @@ public class Boss : EnemyBase
     {
         base.Awake();
         bossWeapon = GetComponent<BossWeapon>();
+        bossWeapon.attackRate = attackRate;
     }
 
     private void OnEnable()
@@ -151,6 +154,27 @@ public class Boss : EnemyBase
         }
 
         bossWeapon.StopAttack(AttackType.Attack02);
+        ChangeState(BossState.EndPhase);
+    }
+    private IEnumerator Phase03()
+    {
+        bossWeapon.StartAttack(AttackType.Attack03);
+        movement.MoveTo(Vector3.down);
+
+        while (bossWeapon.isAttacking)
+        {
+            if (transform.position.y >= 2)
+            {
+                movement.MoveTo(Vector3.down);
+            }
+            else if (transform.position.y <= -2)
+            {
+                movement.MoveTo(Vector3.up);
+            }
+            yield return null;
+        }
+
+        bossWeapon.StopAttack(AttackType.Attack03);
         ChangeState(BossState.EndPhase);
     }
 }
