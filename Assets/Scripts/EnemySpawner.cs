@@ -5,8 +5,12 @@ using UnityEngine;
 [System.Serializable]
 public class EnemySpawnData
 {
+    [Header("EnemySpawn")]
     public GameObject prefab;
+    public int itemDropWeight;
     public int weight;
+
+    [Header("DropItem")]
     public ItemData[] itemData;
 }
 
@@ -16,7 +20,6 @@ public class EnemySpawner : MonoBehaviour
     public StageData stageData;
 
     private EnemySpawnData[] enemySpawnDatas;
-    [SerializeField]
     private GameObject bossPrefab;
     [SerializeField]
     private GameObject bossHPPrefab;
@@ -45,6 +48,7 @@ public class EnemySpawner : MonoBehaviour
         enemySpawnDatas = stageData.EnemySpawnDatas;
         enemySpawnCount = stageData.EnemyCount;
         enemySpawnTime = stageData.EnemySpawnTime;
+        bossPrefab = stageData.BossPrefab;
     }
 
     private void Update()
