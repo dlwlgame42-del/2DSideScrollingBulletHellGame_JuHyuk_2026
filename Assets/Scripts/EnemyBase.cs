@@ -10,7 +10,7 @@ public class ItemData
 public class EnemyBase : MonoBehaviour
 {
     [SerializeField]
-    private StageData stageData;
+    protected StageData stageData;
     [SerializeField]
     protected int scorePoint = 100;
     [SerializeField]

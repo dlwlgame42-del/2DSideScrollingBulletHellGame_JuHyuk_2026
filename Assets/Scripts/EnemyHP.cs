@@ -25,6 +25,7 @@ public class EnemyHP : MonoBehaviour
     {
         currentHP = currentHP - damage > 0 ? currentHP - damage : 0;
 
+
         StopCoroutine(nameof(HitAnimation));
         StartCoroutine(nameof(HitAnimation));
 
@@ -36,6 +37,9 @@ public class EnemyHP : MonoBehaviour
 
     private IEnumerator HitAnimation()
     {
+        if (enemy is Boss boss && boss.isRaged) 
+            yield break;
+
         spriteRenderer.color = Color.red;
 
         yield return new WaitForSeconds(0.1f);

@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public enum BossState { None = -1, MoveToSpawnPoint=0, EndPhase, }
+public enum BossState { None = -1, MoveToSpawnPoint=0, EndPhase, Raged}
 public enum BossPhase { Phase01, Phase02, Phase03}
 
 public class Boss : EnemyBase
@@ -11,20 +11,39 @@ public class Boss : EnemyBase
     private Vector3 BossSpawnPoint = new Vector3(5,0,0);
     private BossState bossState = BossState.None;
     private BossPhase bossPhase;
+    private EnemyHP HP;
 
     [SerializeField]
-    private float attackRate = 0.8f;
+    public float AttackRate = 1f;
+    private float ragedHP;
     private BossWeapon bossWeapon;
+    private SpriteRenderer spriteRenderer;
 
     private bool isDead = false;
+    public bool isRaged = false;
 
     private int phaseCount = System.Enum.GetValues(typeof(BossPhase)).Length;
 
     protected override void Awake()
     {
         base.Awake();
+        HP = GetComponent<EnemyHP>();
+        ragedHP = stageData.RagedHP;
+        spriteRenderer = GetComponent<SpriteRenderer>();
         bossWeapon = GetComponent<BossWeapon>();
-        bossWeapon.attackRate = attackRate;
+    }
+
+    private void Update()
+    {
+        if (!isRaged && HP.CurrentHP / HP.MaxHP <= ragedHP / 100f)
+        {
+            isRaged = true;
+            AttackRate /= 2;
+            bossWeapon.attackRate = AttackRate;
+            bossWeapon.StopAllAttack();
+            Instantiate(explosionPrefab, transform.position, Quaternion.identity);
+            ChangeState(BossState.Raged);
+        }
     }
 
     private void OnEnable()
@@ -36,7 +55,7 @@ public class Boss : EnemyBase
     {
         if(bossState != BossState.None)
         {
-            StopCoroutine(bossState.ToString());
+            StopAllCoroutines();
         }
         bossState = newState;
         StartCoroutine(bossState.ToString());
@@ -119,6 +138,30 @@ public class Boss : EnemyBase
         }
 
         ChangeRandomPhase();
+    }
+
+    private IEnumerator Raged()
+    {
+        Color startColor = spriteRenderer.color;
+        Color endColor = Color.red;
+
+        Vector3 startScale = transform.localScale;
+        Vector3 endScale = startScale * 1.2f;
+
+        float timer = 0f;
+        float changeTime = 2f;
+
+        while (timer < changeTime)
+        {
+            timer += Time.deltaTime;
+            float t = timer / changeTime;
+
+            spriteRenderer.color = Color.Lerp(startColor, endColor, t);
+            transform.localScale = Vector3.Lerp(startScale, endScale, t);
+
+        yield return null;
+        }
+        ChangeState(BossState.EndPhase);
     }
 
     private IEnumerator Phase01()

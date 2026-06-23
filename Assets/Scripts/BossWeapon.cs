@@ -13,6 +13,18 @@ public class BossWeapon : MonoBehaviour
     private float damage = 1;
     public bool isAttacking { get; private set; }
     public float attackRate;
+    private Boss boss;
+    private float ragedSpeed=1f;
+
+    private void Awake()
+    {
+        boss = GetComponent<Boss>();
+    }
+
+    private void Update()
+    {
+        ragedSpeed = boss.isRaged ? 2f : 1f;
+    }
 
     public void StartAttack(AttackType attackType)
     {
@@ -26,6 +38,7 @@ public class BossWeapon : MonoBehaviour
 
     private IEnumerator Attack01()
     {
+        attackRate = boss.AttackRate;
         int count = 30;
 
         float angle = 30;
@@ -35,9 +48,9 @@ public class BossWeapon : MonoBehaviour
         isAttacking = true;
         for (int i = 0; i < count; i++)
         {
-            SpawnProjectile(transform.position, new Vector3(-x, y, 0));
-            SpawnProjectile(transform.position, Vector3.left);
-            SpawnProjectile(transform.position, new Vector3(-x, -y, 0));
+            SpawnProjectile(transform.position, new Vector3(-x, y, 0)* ragedSpeed);
+            SpawnProjectile(transform.position, Vector3.left * ragedSpeed);
+            SpawnProjectile(transform.position, new Vector3(-x, -y, 0) * ragedSpeed);
 
             yield return new WaitForSeconds(attackRate);
         }
@@ -46,6 +59,7 @@ public class BossWeapon : MonoBehaviour
 
     private IEnumerator Attack02()
     {
+        attackRate = boss.AttackRate;
         float angle = 30;
         float weightAngle = 10;
         int projectileCount = Mathf.FloorToInt(360 / angle);
@@ -60,7 +74,7 @@ public class BossWeapon : MonoBehaviour
                 float radAngle = (weightAngle * i + angle * j) * Mathf.Deg2Rad;
                 float x = Mathf.Cos(radAngle);
                 float y = Mathf.Sin(radAngle);
-                SpawnProjectile(transform.position, new Vector3(x, y, 0));
+                SpawnProjectile(transform.position, new Vector3(x, y, 0) * ragedSpeed);
             }
 
             yield return new WaitForSeconds(attackRate);
@@ -71,6 +85,7 @@ public class BossWeapon : MonoBehaviour
 
     private IEnumerator Attack03()
     {
+        attackRate = boss.AttackRate;
         float angle = 30;
         float attackAngle = 180;
         float weightAngle = 10;
@@ -96,7 +111,7 @@ public class BossWeapon : MonoBehaviour
 
             float x = Mathf.Cos(attackAngle * Mathf.Deg2Rad);
             float y = Mathf.Sin(attackAngle * Mathf.Deg2Rad);
-            SpawnProjectile(transform.position, new Vector3(x, y, 0));
+            SpawnProjectile(transform.position, new Vector3(x, y, 0) * ragedSpeed);
 
             yield return new WaitForSeconds(attackRate);
         }
@@ -112,5 +127,10 @@ public class BossWeapon : MonoBehaviour
         clone.transform.rotation = Quaternion.identity;
         clone.GetComponent<Movement2D>().MoveTo(direction);
         clone.GetComponent<ProjectileEnemy>().Setup(damage);
+    }
+    public void StopAllAttack()
+    {
+        StopAllCoroutines();
+        isAttacking = false;
     }
 }

@@ -6,6 +6,8 @@ public class StageData : ScriptableObject
     [Header("BOSS")]
     [SerializeField]
     public GameObject BossPrefab;
+    [SerializeField]
+    public float RagedHP;
 
     [Header("ENEMY")]
     [SerializeField]

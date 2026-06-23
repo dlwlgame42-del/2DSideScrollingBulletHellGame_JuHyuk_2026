@@ -192,6 +192,9 @@ MonoBehaviour:
   enemyNUM: 0
   explosionPrefab: {fileID: 6739270199834019936, guid: 5f40cea9cc324f843b57a32d9f1dfe95, type: 3}
   BossSpawnPoint: {x: 5, y: 0, z: 0}
+  attackRate: 0.8
+  ragedHP: 0
+  isRaged: 0
 --- !u!114 &4627913241303923249
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -206,3 +209,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossWeapon
   projectileprefab: {fileID: 228492266657787194, guid: f72afc722180b1c42b7f4e751d7537c2, type: 3}
   damage: 1
+  attackRate: 0
