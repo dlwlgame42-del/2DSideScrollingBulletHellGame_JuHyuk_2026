@@ -3,7 +3,6 @@ using UnityEngine;
 // Player 움직임을 제어
 public class PlayerController : MonoBehaviour
 {
-    [SerializeField]
     private StageData stageData;
     [SerializeField]
     private GameObject player;
@@ -42,6 +41,7 @@ public class PlayerController : MonoBehaviour
 
     private void Awake()
     {
+        stageData = StageManager.Instance.CurrentStageData;
         movement = GetComponent<Movement2D>();
         weapon = GetComponent<Weapon>();
         SpawnPlayerHPSlider(player);

@@ -28,6 +28,7 @@ public class Boss : EnemyBase
     {
         base.Awake();
         HP = GetComponent<EnemyHP>();
+        HP.SetMaxHP(stageData.BossHP);
         ragedHP = stageData.RagedHP;
         spriteRenderer = GetComponent<SpriteRenderer>();
         bossWeapon = GetComponent<BossWeapon>();

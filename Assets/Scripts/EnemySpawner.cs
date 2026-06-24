@@ -16,8 +16,7 @@ public class EnemySpawnData
 
 public class EnemySpawner : MonoBehaviour
 {
-    [SerializeField]
-    public StageData stageData;
+    private StageData stageData;
 
     private EnemySpawnData[] enemySpawnDatas;
     private GameObject bossPrefab;
@@ -45,6 +44,7 @@ public class EnemySpawner : MonoBehaviour
 
     private void Awake()
     {
+        stageData = StageManager.Instance.CurrentStageData;
         enemySpawnDatas = stageData.EnemySpawnDatas;
         enemySpawnCount = stageData.EnemyCount;
         enemySpawnTime = stageData.EnemySpawnTime;

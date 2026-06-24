@@ -184,7 +184,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23853d26a54bc604083fc13f82f3730f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyProjectile
-  stageData: {fileID: 11400000, guid: 830c53a1d6fed01479357c1662bfc6cf, type: 2}
+  stageData: {fileID: 11400000, guid: b8bd438ffaf9b6e41b295be6a1add3bf, type: 2}
   scorePoint: 200
   itemWeight: 30
   enemyNUM: 2

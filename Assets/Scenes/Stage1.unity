@@ -2039,7 +2039,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e33997b1ea7ad14fa5b799b25e155e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  stageData: {fileID: 11400000, guid: 830c53a1d6fed01479357c1662bfc6cf, type: 2}
   player: {fileID: 752499706}
   playerHPSliderPrefab: {fileID: 2889392266049646036, guid: 7407404eeeec5be44adff4a75c6a2dec, type: 3}
   canvasTransform: {fileID: 477687464}
@@ -2485,8 +2484,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aee0ac76070b1834fbb9ffd3ad3866f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
-  stageData: {fileID: 11400000, guid: 830c53a1d6fed01479357c1662bfc6cf, type: 2}
-  bossPrefab: {fileID: 7016177758281571210, guid: ee8d5e4dd8c264446b9b1b043e9c5b8d, type: 3}
   bossHPPrefab: {fileID: 5797398508268332162, guid: 012e7a71b1625ed4c9ff05e778454b8c, type: 3}
   enemySpawnPoints:
   - {fileID: 1288459058}
@@ -4238,6 +4235,51 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &1484421851
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1484421852}
+  - component: {fileID: 1484421853}
+  m_Layer: 0
+  m_Name: StageManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1484421852
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1484421851}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1484421853
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1484421851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9254dd3539989324ab9f62bf9b314e43, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StageManager
+  database: {fileID: 11400000, guid: c3891dd7b646b234f9f520b4f842c345, type: 2}
 --- !u!1 &1494925946
 GameObject:
   m_ObjectHideFlags: 0
@@ -5628,3 +5670,4 @@ SceneRoots:
   - {fileID: 211517451}
   - {fileID: 1632482357}
   - {fileID: 262964779}
+  - {fileID: 1484421852}

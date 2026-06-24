@@ -186,14 +186,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0602ee09541811747800455877b1918f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossSpawn
-  stageData: {fileID: 11400000, guid: 830c53a1d6fed01479357c1662bfc6cf, type: 2}
+  stageData: {fileID: 11400000, guid: b8bd438ffaf9b6e41b295be6a1add3bf, type: 2}
   scorePoint: 5000
   itemWeight: 0
   enemyNUM: 0
   explosionPrefab: {fileID: 6739270199834019936, guid: 5f40cea9cc324f843b57a32d9f1dfe95, type: 3}
   BossSpawnPoint: {x: 5, y: 0, z: 0}
-  attackRate: 0.8
-  ragedHP: 0
+  AttackRate: 0.8
   isRaged: 0
 --- !u!114 &4627913241303923249
 MonoBehaviour:

@@ -15,10 +15,16 @@ public class EnemyHP : MonoBehaviour
     private EnemyBase enemy;
     private void Awake()
     {
-        currentHP = maxHP;
         enemy = GetComponent<EnemyBase>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         originColor = spriteRenderer.color;
+        currentHP = maxHP;
+    }
+
+    public void SetMaxHP(float hp)
+    {
+        maxHP = hp;
+        currentHP = hp;
     }
 
     public void TakeDamage(float damage)

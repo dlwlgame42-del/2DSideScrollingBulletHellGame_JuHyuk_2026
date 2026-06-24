@@ -15,6 +15,9 @@ public class PlayerProjectilePool : MonoBehaviour
 
     private void Awake()
     {
+
+        if (StageManager.Instance != null)
+            Debug.Log(StageManager.Instance.CurrentStageData);
         Instance = this;
 
         for(int i = 0; i < poolSize; i++) 

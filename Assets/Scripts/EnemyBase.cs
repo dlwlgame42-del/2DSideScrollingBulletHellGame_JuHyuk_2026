@@ -9,7 +9,6 @@ public class ItemData
 
 public class EnemyBase : MonoBehaviour
 {
-    [SerializeField]
     protected StageData stageData;
     [SerializeField]
     protected int scorePoint = 100;
@@ -31,6 +30,7 @@ public class EnemyBase : MonoBehaviour
 
     protected virtual void Awake()
     {
+        stageData = StageManager.Instance.CurrentStageData;
         movement = GetComponent<Movement2D>();
         itemDatas = stageData.EnemySpawnDatas[enemyNUM].itemData;
     }
